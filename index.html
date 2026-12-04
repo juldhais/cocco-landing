@@ -398,18 +398,6 @@
         @media (max-width: 359.98px) { .ps-foot .btn-c { white-space: normal; } }
         .addon-link:hover { text-decoration: underline; }
 
-        /* Testimonials & logo strip */
-        .logo-strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 40px; margin: -16px 0 48px; }
-        .logo-strip img { height: 32px; width: auto; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
-        .logo-strip img:hover { filter: none; opacity: 1; }
-        .logo-ph { display: inline-grid; place-items: center; width: 120px; height: 40px; border: 1px dashed #CBD5E1; border-radius: 8px; color: var(--muted); font-size: .8rem; }
-        .testi { height: 100%; margin: 0; padding: 28px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; }
-        .testi blockquote { margin: 0; flex: 1; color: var(--ink-2); line-height: 1.65; }
-        .testi figcaption { display: flex; align-items: center; gap: 12px; }
-        .testi figcaption strong { display: block; color: var(--ink); font-size: .95rem; }
-        .testi figcaption small { color: var(--muted); font-size: .83rem; }
-        .testi-av { flex: 0 0 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--blue); font-weight: 700; font-size: .85rem; }
-
         /* Compact section (Filosofi, moved near the bottom) */
         .section-compact { padding-bottom: 32px; }
         .section-compact .pillar { padding: 28px; }
@@ -779,7 +767,7 @@
 </section>
 
 <!-- Tampilan Aplikasi -->
-<section class="section" id="tampilan">
+<section class="section section-alt" id="tampilan">
     <div class="container">
         <div class="section-head reveal">
             <div class="eyebrow">Tampilan Aplikasi</div>
@@ -811,46 +799,6 @@
                 </picture>
             </div>
             <p class="showcase-caption" id="showcaseCaption" aria-live="polite">Ringkasan penjualan, piutang, stok, dan laba dalam satu layar.</p>
-        </div>
-    </div>
-</section>
-
-<!-- Testimoni / Social proof -->
-<!-- TODO(Jul): ganti semua placeholder [..] di bawah dengan testimoni & logo pelanggan asli (dengan izin mereka) sebelum dipublikasikan. -->
-<section class="section section-alt" id="testimoni">
-    <div class="container">
-        <div class="section-head reveal">
-            <div class="eyebrow">Kata Pelanggan</div>
-            <h2>Dipakai bisnis Indonesia setiap hari</h2>
-            <p>Cerita dari pemilik usaha yang sudah merapikan penjualan, stok, dan keuangan mereka dengan cocco.id.</p>
-        </div>
-        <div class="logo-strip reveal" aria-label="Pelanggan cocco.id">
-            <!-- Ganti tiap <span> dengan <img src="images/logo-pelanggan-x.png" alt="Nama Pelanggan" height="32"> -->
-            <span class="logo-ph">[Logo 1]</span>
-            <span class="logo-ph">[Logo 2]</span>
-            <span class="logo-ph">[Logo 3]</span>
-            <span class="logo-ph">[Logo 4]</span>
-            <span class="logo-ph">[Logo 5]</span>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-4 reveal">
-                <figure class="testi">
-                    <blockquote>"[Kutipan pelanggan: masalah sebelum pakai cocco.id dan hasil setelahnya, idealnya dengan angka, mis. stok opname dari 2 hari jadi 2 jam.]"</blockquote>
-                    <figcaption><span class="testi-av">AB</span><span><strong>[Nama Pelanggan]</strong><small>[Jabatan], [Nama Usaha] · [Kota]</small></span></figcaption>
-                </figure>
-            </div>
-            <div class="col-md-6 col-lg-4 reveal reveal-d1">
-                <figure class="testi">
-                    <blockquote>"[Kutipan pelanggan kedua, mis. tentang laporan laba rugi atau utang piutang.]"</blockquote>
-                    <figcaption><span class="testi-av">CD</span><span><strong>[Nama Pelanggan]</strong><small>[Jabatan], [Nama Usaha] · [Kota]</small></span></figcaption>
-                </figure>
-            </div>
-            <div class="col-md-12 col-lg-4 reveal reveal-d2">
-                <figure class="testi">
-                    <blockquote>"[Kutipan pelanggan ketiga, mis. tentang kasir Touch POS atau salesman tracking.]"</blockquote>
-                    <figcaption><span class="testi-av">EF</span><span><strong>[Nama Pelanggan]</strong><small>[Jabatan], [Nama Usaha] · [Kota]</small></span></figcaption>
-                </figure>
-            </div>
         </div>
     </div>
 </section>
