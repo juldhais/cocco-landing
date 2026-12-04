@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="no-js">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, 'js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>cocco.id - Software Penjualan, Pembelian, Inventory &amp; Keuangan untuk Bisnis Indonesia</title>
     <meta name="description" content="cocco.id - Software inventory toko untuk kelola penjualan, pembelian, utang piutang, stok barang, dan laporan laba rugi bisnis Indonesia">
@@ -15,18 +16,20 @@
     <meta property="og:description" content="Solusi lengkap untuk kontrol penjualan, pembelian, utang piutang, dan stok barang bisnis Indonesia">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cocco.id/">
-    <meta property="og:image" content="https://cocco.id/logo-icon.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="775">
-    <meta property="og:image:height" content="279">
-    <meta property="og:image:alt" content="cocco.id - Software Penjualan dan Inventory">
+    <meta property="og:image" content="https://cocco.id/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://cocco.id/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="cocco.id - Penjualan, pembelian, stok &amp; keuangan dalam satu aplikasi">
     <meta property="og:site_name" content="cocco.id">
     <meta property="og:locale" content="id_ID">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="cocco.id - Software Penjualan, Pembelian, Inventory &amp; Keuangan">
     <meta name="twitter:description" content="Solusi lengkap untuk kontrol penjualan, pembelian, utang piutang, dan stok barang bisnis Indonesia">
-    <meta name="twitter:image" content="https://cocco.id/logo-icon.png">
-    <meta name="twitter:image:alt" content="cocco.id - Software Penjualan dan Inventory">
+    <meta name="twitter:image" content="https://cocco.id/og-image.jpg">
+    <meta name="twitter:image:alt" content="cocco.id - Penjualan, pembelian, stok &amp; keuangan dalam satu aplikasi">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="images/dashboard-768.avif 768w, images/dashboard-1280.avif 1280w, images/dashboard-2160.avif 2160w" imagesizes="(min-width: 1144px) 1096px, calc(100vw - 48px)" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,12 +61,12 @@
         }
 
         /* ─── Base ─── */
-        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: hidden; }
+        @supports (overflow-x: clip) { html { overflow-x: clip; } }
         body {
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             color: var(--ink-2);
             background: var(--surface);
-            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
         }
@@ -90,8 +93,9 @@
         }
 
         /* ─── Reveal ─── */
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-        .reveal.visible { opacity: 1; transform: none; }
+        /* Hidden only while JS runs (html.js), so content is never stuck invisible without it. */
+        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+        .js .reveal.visible { opacity: 1; transform: none; }
         .reveal-d1 { transition-delay: .08s; } .reveal-d2 { transition-delay: .16s; } .reveal-d3 { transition-delay: .24s; }
 
         /* ─── Buttons ─── */
@@ -117,7 +121,7 @@
         .btn-c-light { color: var(--ink); background: #fff; }
         .btn-c-light:hover { color: var(--ink); background: #F1F5F9; transform: translateY(-1px); }
         .btn-c-sm { padding: 10px 18px; font-size: .9rem; }
-        .btn-c-block { width: 100%; }
+        .btn-c-block { width: 100%; max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center; line-height: 1.25; }
 
         /* ─── Navbar ─── */
         #mainNav {
@@ -321,9 +325,11 @@
         }
         .showcase-tab:hover { color: var(--ink); }
         .showcase-tab.active { background: var(--ink); color: #fff; }
+        .showcase-tab:focus-visible { outline-offset: -2px; }
         .showcase-stage { position: relative; max-width: 1040px; margin: 0 auto; }
         .showcase-stage .browser { cursor: zoom-in; }
         .showcase-stage .browser img { transition: opacity .35s var(--ease); }
+        .showcase-stage .browser picture { display: block; }
         .showcase-stage .browser img.fading { opacity: 0; }
         .showcase-caption { text-align: center; color: var(--muted); margin-top: 20px; font-size: .95rem; }
 
@@ -389,6 +395,7 @@
         .addon-note .bi { color: var(--blue); margin-right: 4px; }
         .addon-note strong { color: var(--ink-2); }
         .addon-link { display: inline; font-size: .9rem; font-weight: 600; background: none; border: 0; padding: 0; color: var(--blue); }
+        @media (max-width: 359.98px) { .ps-foot .btn-c { white-space: normal; } }
         .addon-link:hover { text-decoration: underline; }
 
         /* Testimonials & logo strip */
@@ -513,6 +520,13 @@
         .form-card .form-control:focus, .form-card .form-select:focus {
             background-color: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,113,206,.12);
         }
+        .form-card .form-control.is-invalid, .form-card .form-select.is-invalid { border-color: #DC2626; background-color: #FEF2F2; }
+        .form-card .form-control.is-invalid:focus, .form-card .form-select.is-invalid:focus { box-shadow: 0 0 0 4px rgba(220,38,38,.12); }
+        .form-card .field-error { display: none; color: #B91C1C; font-size: .8rem; font-weight: 500; margin-top: 6px; }
+        .form-card .field-error .bi { margin-right: 4px; }
+        .form-card .is-invalid ~ .field-error { display: block; }
+        .form-card .form-hint { color: var(--muted); font-size: .78rem; margin-top: 6px; }
+        .form-card .is-invalid ~ .form-hint { display: none; }
         .form-card .fine { font-size: .8rem; color: var(--muted); text-align: center; margin: 14px 0 0; }
 
         /* ─── Footer ─── */
@@ -544,14 +558,22 @@
             .section { padding: 88px 0; }
             .cta-panel { padding: 48px 28px; border-radius: 24px; }
             .float-chip { display: none; }
-            .showcase-tabs { display: flex; flex-wrap: nowrap; justify-content: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+            .showcase-tabs { display: flex; flex-wrap: nowrap; justify-content: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 32px; }
+            /* Edge fade hints that more tabs are off-screen; --fade-l / --fade-r are toggled by script. */
+            .showcase-tabs.is-scrollable {
+                -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+                        mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+            }
             .showcase-tabs::-webkit-scrollbar { display: none; }
             .showcase-tab { flex: 0 0 auto; }
         }
         @media (max-width: 767.98px) {
             .section { padding: 72px 0; }
-            .hero { padding-top: 120px; }
-            .mockup-wrap { margin-top: 48px; }
+            .hero { padding-top: 96px; }
+            .hero h1 { margin: 18px auto 14px; }
+            .hero-lead { margin-bottom: 24px; line-height: 1.55; }
+            .hero-trust { margin-top: 18px; gap: 6px 20px; font-size: .85rem; }
+            .mockup-wrap { margin-top: 40px; }
             .phone { right: 4px; bottom: -32px; border-radius: 22px; padding: 5px; }
             .phone img { border-radius: 18px; }
             .stats { padding-top: 88px; }
@@ -582,7 +604,7 @@
             .mockup-wrap .float-chip, .mockup-wrap .phone { translate: none; }
             .showcase-stage .browser { scale: none; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
-            .reveal { opacity: 1; transform: none; }
+            .js .reveal { opacity: 1; transform: none; }
         }
     </style>
     <script type="application/ld+json">
@@ -719,10 +741,18 @@
                     <div class="browser-url"><i class="bi bi-lock-fill"></i> app.cocco.id/dashboard</div>
                     <div class="browser-spacer"></div>
                 </div>
-                <img src="images/dashboard.jpg" alt="Dashboard cocco.id - Ringkasan bisnis real-time" width="2160" height="1215" fetchpriority="high">
+                <picture>
+                    <source type="image/avif" srcset="images/dashboard-768.avif 768w, images/dashboard-1280.avif 1280w, images/dashboard-2160.avif 2160w" sizes="(min-width: 1144px) 1096px, calc(100vw - 48px)">
+                    <source type="image/webp" srcset="images/dashboard-768.webp 768w, images/dashboard-1280.webp 1280w, images/dashboard-2160.webp 2160w" sizes="(min-width: 1144px) 1096px, calc(100vw - 48px)">
+                    <img src="images/dashboard.jpg" alt="Dashboard cocco.id - Ringkasan bisnis real-time" width="2160" height="1215" fetchpriority="high" decoding="async">
+                </picture>
             </div>
             <div class="phone">
-                <img src="images/penjualan-mobile.jpg" alt="Penjualan mobile cocco.id" width="786" height="1514" loading="lazy">
+                <picture>
+                    <source type="image/avif" srcset="images/penjualan-mobile-400.avif 400w, images/penjualan-mobile-786.avif 786w" sizes="(max-width: 590px) 130px, (max-width: 1045px) 22vw, 230px">
+                    <source type="image/webp" srcset="images/penjualan-mobile-400.webp 400w, images/penjualan-mobile-786.webp 786w" sizes="(max-width: 590px) 130px, (max-width: 1045px) 22vw, 230px">
+                    <img src="images/penjualan-mobile.jpg" alt="Penjualan mobile cocco.id" width="786" height="1514" loading="lazy" decoding="async">
+                </picture>
             </div>
         </div>
     </div>
@@ -758,25 +788,29 @@
         </div>
         <div class="text-center reveal">
             <div class="showcase-tabs" role="tablist" aria-label="Tampilan aplikasi">
-                <button class="showcase-tab active" role="tab" aria-selected="true" data-src="images/dashboard.jpg" data-label="Dashboard" data-url="app.cocco.id/dashboard" data-caption="Ringkasan penjualan, piutang, stok, dan laba dalam satu layar."><i class="bi bi-grid-1x2"></i>Dashboard</button>
-                <button class="showcase-tab" role="tab" aria-selected="false" data-src="images/penjualan.jpg" data-label="Penjualan" data-url="app.cocco.id/penjualan" data-caption="Kelola transaksi penjualan, invoice, dan surat jalan."><i class="bi bi-receipt"></i>Penjualan</button>
-                <button class="showcase-tab" role="tab" aria-selected="false" data-src="images/kasir-pos.jpg" data-label="Kasir (Touch POS)" data-url="app.cocco.id/penjualan/tpos" data-caption="Kasir layar sentuh: pilih produk per kategori, atur jumlah, dan bayar dalam beberapa ketukan."><i class="bi bi-tablet"></i>Kasir</button>
-                <button class="showcase-tab" role="tab" aria-selected="false" data-src="images/inventory-dashboard.jpg" data-label="Inventory Dashboard" data-url="app.cocco.id/inventory-dashboard" data-caption="Nilai stok per kategori, status stok, dan produk yang perlu segera di-restock."><i class="bi bi-boxes"></i>Stok</button>
-                <button class="showcase-tab" role="tab" aria-selected="false" data-src="images/laporan-laba-rugi.jpg" data-label="Laporan Laba Rugi" data-url="app.cocco.id/laporan-keuangan/laba-rugi" data-caption="Laporan laba rugi, neraca, dan arus kas tersusun otomatis dari setiap transaksi."><i class="bi bi-journal-text"></i>Keuangan</button>
-                <button class="showcase-tab" role="tab" aria-selected="false" data-src="images/salesman-tracking.jpg" data-label="Salesman Tracking" data-url="app.cocco.id/salesman-tracking" data-caption="Pantau lokasi dan kunjungan tim lapangan secara real-time."><i class="bi bi-geo-alt"></i>Salesman Tracking</button>
-                <button class="showcase-tab" role="tab" aria-selected="false" data-src="images/cocco-ai-chat-assistant.jpg" data-label="AI Chat Assistant" data-url="app.cocco.id/ai-assistant" data-caption="Tanya apa saja tentang bisnis Anda dengan bahasa sehari-hari."><i class="bi bi-stars"></i>AI Assistant</button>
+                <button class="showcase-tab active" type="button" role="tab" aria-selected="true" tabindex="0" id="tab-dashboard" aria-controls="showcasePanel" data-img="dashboard" data-label="Dashboard" data-url="app.cocco.id/dashboard" data-caption="Ringkasan penjualan, piutang, stok, dan laba dalam satu layar."><i aria-hidden="true" class="bi bi-grid-1x2"></i>Dashboard</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-penjualan" aria-controls="showcasePanel" data-img="penjualan" data-label="Penjualan" data-url="app.cocco.id/penjualan" data-caption="Kelola transaksi penjualan, invoice, dan surat jalan."><i aria-hidden="true" class="bi bi-receipt"></i>Penjualan</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-kasir" aria-controls="showcasePanel" data-img="kasir-pos" data-label="Kasir (Touch POS)" data-url="app.cocco.id/penjualan/tpos" data-caption="Kasir layar sentuh: pilih produk per kategori, atur jumlah, dan bayar dalam beberapa ketukan."><i aria-hidden="true" class="bi bi-tablet"></i>Kasir</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-stok" aria-controls="showcasePanel" data-img="inventory-dashboard" data-label="Inventory Dashboard" data-url="app.cocco.id/inventory-dashboard" data-caption="Nilai stok per kategori, status stok, dan produk yang perlu segera di-restock."><i aria-hidden="true" class="bi bi-boxes"></i>Stok</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-keuangan" aria-controls="showcasePanel" data-img="laporan-laba-rugi" data-label="Laporan Laba Rugi" data-url="app.cocco.id/laporan-keuangan/laba-rugi" data-caption="Laporan laba rugi, neraca, dan arus kas tersusun otomatis dari setiap transaksi."><i aria-hidden="true" class="bi bi-journal-text"></i>Keuangan</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-salesman" aria-controls="showcasePanel" data-img="salesman-tracking" data-label="Salesman Tracking" data-url="app.cocco.id/salesman-tracking" data-caption="Pantau lokasi dan kunjungan tim lapangan secara real-time."><i aria-hidden="true" class="bi bi-geo-alt"></i>Salesman Tracking</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-ai" aria-controls="showcasePanel" data-img="cocco-ai-chat-assistant" data-label="AI Chat Assistant" data-url="app.cocco.id/ai-assistant" data-caption="Tanya apa saja tentang bisnis Anda dengan bahasa sehari-hari."><i aria-hidden="true" class="bi bi-stars"></i>AI Assistant</button>
             </div>
         </div>
-        <div class="showcase-stage reveal">
-            <div class="browser" id="showcaseBrowser" role="button" tabindex="0" aria-label="Perbesar gambar">
+        <div class="showcase-stage reveal" id="showcasePanel" role="tabpanel" aria-labelledby="tab-dashboard">
+            <div class="browser" id="showcaseBrowser" role="button" tabindex="0" aria-label="Perbesar gambar Dashboard">
                 <div class="browser-bar">
                     <div class="browser-dots"><i></i><i></i><i></i></div>
                     <div class="browser-url"><i class="bi bi-lock-fill"></i> <span id="showcaseUrl">app.cocco.id/dashboard</span></div>
                     <div class="browser-spacer"></div>
                 </div>
-                <img id="showcaseImg" src="images/dashboard.jpg" alt="Dashboard" width="2160" height="1215" loading="lazy">
+                <picture>
+                    <source id="showcaseAvif" type="image/avif" srcset="images/dashboard-768.avif 768w, images/dashboard-1280.avif 1280w, images/dashboard-2160.avif 2160w" sizes="(min-width: 1088px) 1040px, calc(100vw - 24px)">
+                    <source id="showcaseWebp" type="image/webp" srcset="images/dashboard-768.webp 768w, images/dashboard-1280.webp 1280w, images/dashboard-2160.webp 2160w" sizes="(min-width: 1088px) 1040px, calc(100vw - 24px)">
+                    <img id="showcaseImg" src="images/dashboard.jpg" alt="Dashboard" width="2160" height="1215" loading="lazy" decoding="async">
+                </picture>
             </div>
-            <p class="showcase-caption" id="showcaseCaption">Ringkasan penjualan, piutang, stok, dan laba dalam satu layar.</p>
+            <p class="showcase-caption" id="showcaseCaption" aria-live="polite">Ringkasan penjualan, piutang, stok, dan laba dalam satu layar.</p>
         </div>
     </div>
 </section>
@@ -1143,19 +1177,23 @@
                             <div class="row g-3">
                                 <div class="col-sm-6">
                                     <label for="nama" class="form-label">Nama</label>
-                                    <input type="text" class="form-control" id="nama" name="nama" placeholder="Nama Anda" autocomplete="name" required>
+                                    <input type="text" class="form-control" id="nama" name="nama" placeholder="Nama Anda" autocomplete="name" required minlength="2" aria-describedby="nama-error">
+                                    <div class="field-error" id="nama-error"></div>
                                 </div>
                                 <div class="col-sm-6">
                                     <label for="whatsapp" class="form-label">Nomor WhatsApp</label>
-                                    <input type="tel" class="form-control" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" required>
+                                    <input type="tel" class="form-control" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" required aria-describedby="whatsapp-hint whatsapp-error">
+                                    <div class="form-hint" id="whatsapp-hint">Contoh: 0812 3456 7890</div>
+                                    <div class="field-error" id="whatsapp-error"></div>
                                 </div>
                                 <div class="col-12">
                                     <label for="perusahaan" class="form-label">Nama Perusahaan</label>
-                                    <input type="text" class="form-control" id="perusahaan" name="perusahaan" placeholder="Nama perusahaan" autocomplete="organization" required>
+                                    <input type="text" class="form-control" id="perusahaan" name="perusahaan" placeholder="Nama perusahaan" autocomplete="organization" required minlength="2" aria-describedby="perusahaan-error">
+                                    <div class="field-error" id="perusahaan-error"></div>
                                 </div>
                                 <div class="col-12">
                                     <label for="bisnis" class="form-label">Jenis Bisnis</label>
-                                    <select class="form-select" id="bisnis" name="bisnis" required>
+                                    <select class="form-select" id="bisnis" name="bisnis" required aria-describedby="bisnis-error">
                                         <option value="">Pilih jenis bisnis</option>
                                         <option value="retail">Retail</option>
                                         <option value="grosir">Grosir</option>
@@ -1163,6 +1201,7 @@
                                         <option value="manufaktur">Manufaktur</option>
                                         <option value="lainnya">Lainnya</option>
                                     </select>
+                                    <div class="field-error" id="bisnis-error"></div>
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn-c btn-c-brand btn-c-block">Mulai Trial Gratis <i class="bi bi-arrow-right"></i></button>
@@ -1224,12 +1263,16 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
 <!-- Lightbox Modal -->
-<div class="modal fade" id="modalLightbox" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="modalLightbox" tabindex="-1" aria-hidden="true" aria-label="Pratinjau gambar">
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content">
             <div class="modal-body p-0 position-relative text-center">
                 <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Tutup" style="z-index:10;"></button>
-                <img id="lightboxImg" src="" alt="" class="img-fluid">
+                <picture>
+                    <source id="lightboxAvif" type="image/avif" sizes="100vw">
+                    <source id="lightboxWebp" type="image/webp" sizes="100vw">
+                    <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="img-fluid">
+                </picture>
                 <p id="lightboxLabel" class="text-white fw-semibold mt-3 mb-0"></p>
             </div>
         </div>
@@ -1398,10 +1441,18 @@
     });
 })();
 
+/* ─── Responsive screenshot sources ─── */
+var SHOT_WIDTHS = [768, 1280, 2160];
+function shotSrcset(name, ext) {
+    return SHOT_WIDTHS.map(function (w) { return 'images/' + name + '-' + w + '.' + ext + ' ' + w + 'w'; }).join(', ');
+}
+
 /* ─── Lightbox ─── */
-function openLightbox(src, label) {
+function openLightbox(name, label) {
     var img = document.getElementById('lightboxImg');
-    img.src = src; img.alt = label;
+    document.getElementById('lightboxAvif').srcset = shotSrcset(name, 'avif');
+    document.getElementById('lightboxWebp').srcset = shotSrcset(name, 'webp');
+    img.src = 'images/' + name + '.jpg'; img.alt = label;
     document.getElementById('lightboxLabel').textContent = label;
     bootstrap.Modal.getOrCreateInstance(document.getElementById('modalLightbox')).show();
 }
@@ -1409,54 +1460,150 @@ document.getElementById('modalLightbox').addEventListener('click', function (e) 
     if (e.target === this || e.target.classList.contains('modal-dialog')) bootstrap.Modal.getInstance(this).hide();
 });
 
-/* ─── Showcase tabs ─── */
+/* ─── Showcase tabs (WAI-ARIA tabs pattern, automatic activation) ─── */
 (function () {
-    var tabs = document.querySelectorAll('.showcase-tab');
+    var list = document.querySelector('.showcase-tabs');
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panel = document.getElementById('showcasePanel');
     var img = document.getElementById('showcaseImg');
+    var avif = document.getElementById('showcaseAvif');
+    var webp = document.getElementById('showcaseWebp');
     var url = document.getElementById('showcaseUrl');
     var cap = document.getElementById('showcaseCaption');
     var browser = document.getElementById('showcaseBrowser');
     var current = tabs[0];
+    var warmed = {};
+    warmed[current.dataset.img] = true;
 
-    // Preload the other screenshots after the page has loaded
-    window.addEventListener('load', function () {
-        tabs.forEach(function (t) { new Image().src = t.dataset.src; });
-    });
+    // Fetch a tab's screenshot only on intent (hover, focus, touch) instead of preloading all of them.
+    // A detached <picture> lets the browser still choose the right format and width.
+    function warm(tab) {
+        var name = tab.dataset.img;
+        if (warmed[name]) return;
+        warmed[name] = true;
+        var pic = document.createElement('picture');
+        [['avif', 'image/avif'], ['webp', 'image/webp']].forEach(function (f) {
+            var s = document.createElement('source');
+            s.type = f[1]; s.sizes = avif.sizes; s.srcset = shotSrcset(name, f[0]);
+            pic.appendChild(s);
+        });
+        var i = new Image();
+        i.sizes = avif.sizes;
+        pic.appendChild(i);
+        i.src = 'images/' + name + '.jpg';
+    }
+
+    function select(tab, focus) {
+        if (focus) tab.focus();
+        if (tab === current) return;
+        current.classList.remove('active'); current.setAttribute('aria-selected', 'false'); current.tabIndex = -1;
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true'); tab.tabIndex = 0;
+        current = tab;
+        panel.setAttribute('aria-labelledby', tab.id);
+        browser.setAttribute('aria-label', 'Perbesar gambar ' + tab.dataset.label);
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        warm(tab);
+        img.classList.add('fading');
+        setTimeout(function () {
+            img.onload = function () { img.classList.remove('fading'); };
+            avif.srcset = shotSrcset(tab.dataset.img, 'avif');
+            webp.srcset = shotSrcset(tab.dataset.img, 'webp');
+            img.src = 'images/' + tab.dataset.img + '.jpg'; img.alt = tab.dataset.label;
+            url.textContent = tab.dataset.url; cap.textContent = tab.dataset.caption;
+            if (img.complete) img.classList.remove('fading');
+        }, 200);
+    }
 
     tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            if (tab === current) return;
-            current.classList.remove('active'); current.setAttribute('aria-selected', 'false');
-            tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
-            current = tab;
-            tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-            img.classList.add('fading');
-            setTimeout(function () {
-                img.src = tab.dataset.src; img.alt = tab.dataset.label;
-                url.textContent = tab.dataset.url; cap.textContent = tab.dataset.caption;
-                img.onload = function () { img.classList.remove('fading'); };
-                if (img.complete) img.classList.remove('fading');
-            }, 200);
-        });
+        tab.addEventListener('click', function () { select(tab, false); });
+        tab.addEventListener('pointerenter', function () { warm(tab); });
+        tab.addEventListener('focus', function () { warm(tab); });
+        tab.addEventListener('touchstart', function () { warm(tab); }, { passive: true });
     });
-    function zoom() { openLightbox(current.dataset.src, current.dataset.label); }
+
+    list.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(current), next = null;
+        switch (e.key) {
+            case 'ArrowRight': next = tabs[(i + 1) % tabs.length]; break;
+            case 'ArrowLeft':  next = tabs[(i - 1 + tabs.length) % tabs.length]; break;
+            case 'Home':       next = tabs[0]; break;
+            case 'End':        next = tabs[tabs.length - 1]; break;
+        }
+        if (next) { e.preventDefault(); select(next, true); }
+    });
+
+    // Edge fade: only on the side(s) where tabs are cut off.
+    function updateFade() {
+        var max = list.scrollWidth - list.clientWidth;
+        var scrollable = max > 1;
+        list.classList.toggle('is-scrollable', scrollable);
+        if (!scrollable) return;
+        list.style.setProperty('--fade-l', list.scrollLeft > 2 ? '32px' : '0px');
+        list.style.setProperty('--fade-r', list.scrollLeft < max - 2 ? '32px' : '0px');
+    }
+    list.addEventListener('scroll', updateFade, { passive: true });
+    window.addEventListener('resize', updateFade);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateFade);
+    updateFade();
+
+    function zoom() { openLightbox(current.dataset.img, current.dataset.label); }
     browser.addEventListener('click', zoom);
     browser.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); } });
 })();
 
-/* ─── Trial form → WhatsApp ─── */
-document.getElementById('trialForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var form = this;
-    if (!form.checkValidity()) { form.classList.add('was-validated'); form.reportValidity(); return; }
-    var bisnis = document.getElementById('bisnis');
-    var message = 'Halo, saya ingin mendaftar trial gratis cocco.\n\n' +
-        'Nama: ' + document.getElementById('nama').value.trim() + '\n' +
-        'WhatsApp: ' + document.getElementById('whatsapp').value.trim() + '\n' +
-        'Nama Perusahaan: ' + document.getElementById('perusahaan').value.trim() + '\n' +
-        'Jenis Bisnis: ' + (bisnis.selectedOptions[0] ? bisnis.selectedOptions[0].text : '-');
-    window.open('https://wa.me/6287882838508?text=' + encodeURIComponent(message), '_blank', 'noopener');
-});
+/* ─── Trial form → WhatsApp, with inline validation ─── */
+(function () {
+    var form = document.getElementById('trialForm');
+    var rules = {
+        nama: function (v) { return v.length < 2 ? 'Mohon isi nama Anda.' : ''; },
+        whatsapp: function (v) {
+            if (!v) return 'Mohon isi nomor WhatsApp Anda.';
+            return /^(\+62|62|0)8\d{7,11}$/.test(v.replace(/[\s\-().]/g, '')) ? '' : 'Nomor WhatsApp belum valid. Gunakan format 08xxxxxxxxxx atau +628xxxxxxxxxx.';
+        },
+        perusahaan: function (v) { return v.length < 2 ? 'Mohon isi nama perusahaan.' : ''; },
+        bisnis: function (v) { return v ? '' : 'Mohon pilih jenis bisnis Anda.'; }
+    };
+    var touched = {};
+
+    function check(id) {
+        var el = document.getElementById(id);
+        var msg = rules[id](el.value.trim());
+        var err = document.getElementById(id + '-error');
+        el.classList.toggle('is-invalid', !!msg);
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        err.textContent = '';
+        if (msg) {
+            var ic = document.createElement('i');
+            ic.className = 'bi bi-exclamation-circle'; ic.setAttribute('aria-hidden', 'true');
+            err.appendChild(ic); err.appendChild(document.createTextNode(msg));
+        }
+        return !msg;
+    }
+
+    Object.keys(rules).forEach(function (id) {
+        var el = document.getElementById(id);
+        // Validate once the user has left a filled field (or submitted), then live while they fix it.
+        el.addEventListener('blur', function () { if (el.value.trim()) touched[id] = true; if (touched[id]) check(id); });
+        el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { if (touched[id]) check(id); });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var firstInvalid = null;
+        Object.keys(rules).forEach(function (id) {
+            touched[id] = true;
+            if (!check(id) && !firstInvalid) firstInvalid = document.getElementById(id);
+        });
+        if (firstInvalid) { firstInvalid.focus(); return; }
+        var bisnis = document.getElementById('bisnis');
+        var message = 'Halo, saya ingin mendaftar trial gratis cocco.\n\n' +
+            'Nama: ' + document.getElementById('nama').value.trim() + '\n' +
+            'WhatsApp: ' + document.getElementById('whatsapp').value.trim() + '\n' +
+            'Nama Perusahaan: ' + document.getElementById('perusahaan').value.trim() + '\n' +
+            'Jenis Bisnis: ' + (bisnis.selectedOptions[0] ? bisnis.selectedOptions[0].text : '-');
+        window.open('https://wa.me/6287882838508?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+})();
 </script>
 </body>
 </html>
