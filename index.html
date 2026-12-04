@@ -376,35 +376,43 @@
         .plan-featured li::before { background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; }
         .plan-badge { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--grad); color: #fff; }
 
-        /* Priority Support add-on bar */
-        .addon {
-            display: flex; align-items: center; gap: 32px;
-            padding: 28px 32px; border-radius: 24px; background: #fff; border: 1px dashed #CBD5E1;
-        }
-        .addon-main { flex: 1; min-width: 0; }
-        .addon-pill {
-            display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-            padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--blue); margin-bottom: 12px;
-        }
-        .addon-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
-        .addon-title .bi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 1rem; background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; }
-        .addon-desc { color: var(--muted); font-size: .93rem; margin: 0 0 14px; }
-        .addon-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
-        .addon-list li { position: relative; padding-left: 24px; font-size: .9rem; color: var(--ink-2); }
-        .addon-list li::before { content: '\F633'; font-family: 'bootstrap-icons'; position: absolute; left: 0; top: 0; color: var(--blue); }
-        .addon-side { flex: 0 0 270px; padding-left: 32px; border-left: 1px solid var(--line); }
-        .addon-side .btn-c { white-space: nowrap; }
-        @media (max-width: 359.98px) { .addon-side .btn-c, .ps-foot .btn-c { white-space: normal; } }
-        .addon-price { white-space: nowrap; font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.1; }
-        .addon-price small { font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-        .addon-sub { color: var(--muted); font-size: .82rem; margin: 4px 0 16px; }
-        .addon-link { display: block; text-align: center; margin-top: 10px; font-size: .88rem; font-weight: 600; background: none; border: 0; padding: 0; width: 100%; color: var(--blue); }
+        /* Comparison table */
+        .cmp-title { font-size: 1.15rem; font-weight: 700; text-align: center; margin-bottom: 16px; }
+        .cmp-wrap { border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+        .cmp { width: 100%; border-collapse: collapse; font-size: .93rem; }
+        .cmp th, .cmp td { padding: 12px 18px; border-bottom: 1px solid var(--line); }
+        .cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+        .cmp thead th { font-weight: 700; color: var(--ink); background: var(--surface-2); text-align: center; }
+        .cmp tbody th { font-weight: 500; color: var(--ink-2); text-align: left; }
+        .cmp td { text-align: center; color: var(--ink); white-space: nowrap; width: 26%; }
+        .cmp td:last-child { background: rgba(0,113,206,.04); font-weight: 600; }
+        .cmp-yes { color: var(--blue); font-size: 1.1rem; }
+        .cmp-no { color: #CBD5E1; }
+        @media (max-width: 575.98px) { .cmp th, .cmp td { padding: 10px 12px; } .cmp td { white-space: normal; } }
+
+        /* Priority Support: low-key note under pricing */
+        .addon-note { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+        .addon-note .bi { color: var(--blue); margin-right: 4px; }
+        .addon-note strong { color: var(--ink-2); }
+        .addon-link { display: inline; font-size: .9rem; font-weight: 600; background: none; border: 0; padding: 0; color: var(--blue); }
+        @media (max-width: 359.98px) { .ps-foot .btn-c { white-space: normal; } }
         .addon-link:hover { text-decoration: underline; }
-        @media (max-width: 767.98px) {
-            .addon { flex-direction: column; align-items: stretch; gap: 20px; padding: 24px 20px; }
-            .addon-list { grid-template-columns: 1fr; }
-            .addon-side { flex: none; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-        }
+
+        /* Testimonials & logo strip */
+        .logo-strip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 40px; margin: -16px 0 48px; }
+        .logo-strip img { height: 32px; width: auto; filter: grayscale(1); opacity: .7; transition: opacity .2s, filter .2s; }
+        .logo-strip img:hover { filter: none; opacity: 1; }
+        .logo-ph { display: inline-grid; place-items: center; width: 120px; height: 40px; border: 1px dashed #CBD5E1; border-radius: 8px; color: var(--muted); font-size: .8rem; }
+        .testi { height: 100%; margin: 0; padding: 28px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; }
+        .testi blockquote { margin: 0; flex: 1; color: var(--ink-2); line-height: 1.65; }
+        .testi figcaption { display: flex; align-items: center; gap: 12px; }
+        .testi figcaption strong { display: block; color: var(--ink); font-size: .95rem; }
+        .testi figcaption small { color: var(--muted); font-size: .83rem; }
+        .testi-av { flex: 0 0 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--blue); font-weight: 700; font-size: .85rem; }
+
+        /* Compact section (Filosofi, moved near the bottom) */
+        .section-compact { padding-bottom: 32px; }
+        .section-compact .pillar { padding: 28px; }
 
         /* Priority Support modal */
         .ps-modal .modal-content { border: 0; border-radius: 24px; overflow: hidden; }
@@ -663,12 +671,7 @@
                     "unitCode": "ANN"
                 }
             }
-        ],
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "reviewCount": "150"
-        }
+        ]
     }
     ]
     </script>
@@ -686,8 +689,8 @@
         </button>
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto gap-lg-1">
-                <li class="nav-item"><a class="nav-link" href="#fitur">Fitur</a></li>
                 <li class="nav-item"><a class="nav-link" href="#tampilan">Tampilan</a></li>
+                <li class="nav-item"><a class="nav-link" href="#fitur">Fitur</a></li>
                 <li class="nav-item"><a class="nav-link" href="#solusi">Solusi</a></li>
                 <li class="nav-item"><a class="nav-link" href="#harga">Harga</a></li>
                 <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
@@ -775,45 +778,85 @@
     </div>
 </section>
 
-<!-- Filosofi -->
-<section class="section" id="filosofi">
+<!-- Tampilan Aplikasi -->
+<section class="section" id="tampilan">
     <div class="container">
         <div class="section-head reveal">
-            <div class="eyebrow">Filosofi</div>
-            <h2>Mengapa <span class="text-grad">cocco</span>?</h2>
-            <p>Nama cocco terinspirasi dari tiga pilar yang kami yakini penting untuk kesuksesan bisnis Anda.</p>
+            <div class="eyebrow">Tampilan Aplikasi</div>
+            <h2>Simpel, modern, mudah digunakan</h2>
+            <p>Intip langsung tampilan cocco.id. Klik gambar untuk memperbesar.</p>
+        </div>
+        <div class="text-center reveal">
+            <div class="showcase-tabs" role="tablist" aria-label="Tampilan aplikasi">
+                <button class="showcase-tab active" type="button" role="tab" aria-selected="true" tabindex="0" id="tab-dashboard" aria-controls="showcasePanel" data-img="dashboard" data-label="Dashboard" data-url="app.cocco.id/dashboard" data-caption="Ringkasan penjualan, piutang, stok, dan laba dalam satu layar."><i aria-hidden="true" class="bi bi-grid-1x2"></i>Dashboard</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-penjualan" aria-controls="showcasePanel" data-img="penjualan" data-label="Penjualan" data-url="app.cocco.id/penjualan" data-caption="Kelola transaksi penjualan, invoice, dan surat jalan."><i aria-hidden="true" class="bi bi-receipt"></i>Penjualan</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-kasir" aria-controls="showcasePanel" data-img="kasir-pos" data-label="Kasir (Touch POS)" data-url="app.cocco.id/penjualan/tpos" data-caption="Kasir layar sentuh: pilih produk per kategori, atur jumlah, dan bayar dalam beberapa ketukan."><i aria-hidden="true" class="bi bi-tablet"></i>Kasir</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-stok" aria-controls="showcasePanel" data-img="inventory-dashboard" data-label="Inventory Dashboard" data-url="app.cocco.id/inventory-dashboard" data-caption="Nilai stok per kategori, status stok, dan produk yang perlu segera di-restock."><i aria-hidden="true" class="bi bi-boxes"></i>Stok</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-keuangan" aria-controls="showcasePanel" data-img="laporan-laba-rugi" data-label="Laporan Laba Rugi" data-url="app.cocco.id/laporan-keuangan/laba-rugi" data-caption="Laporan laba rugi, neraca, dan arus kas tersusun otomatis dari setiap transaksi."><i aria-hidden="true" class="bi bi-journal-text"></i>Keuangan</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-salesman" aria-controls="showcasePanel" data-img="salesman-tracking" data-label="Salesman Tracking" data-url="app.cocco.id/salesman-tracking" data-caption="Pantau lokasi dan kunjungan tim lapangan secara real-time."><i aria-hidden="true" class="bi bi-geo-alt"></i>Salesman Tracking</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-ai" aria-controls="showcasePanel" data-img="cocco-ai-chat-assistant" data-label="AI Chat Assistant" data-url="app.cocco.id/ai-assistant" data-caption="Tanya apa saja tentang bisnis Anda dengan bahasa sehari-hari."><i aria-hidden="true" class="bi bi-stars"></i>AI Assistant</button>
+            </div>
+        </div>
+        <div class="showcase-stage reveal" id="showcasePanel" role="tabpanel" aria-labelledby="tab-dashboard">
+            <div class="browser" id="showcaseBrowser" role="button" tabindex="0" aria-label="Perbesar gambar Dashboard">
+                <div class="browser-bar">
+                    <div class="browser-dots"><i></i><i></i><i></i></div>
+                    <div class="browser-url"><i class="bi bi-lock-fill"></i> <span id="showcaseUrl">app.cocco.id/dashboard</span></div>
+                    <div class="browser-spacer"></div>
+                </div>
+                <picture>
+                    <source id="showcaseAvif" type="image/avif" srcset="images/dashboard-768.avif 768w, images/dashboard-1280.avif 1280w, images/dashboard-2160.avif 2160w" sizes="(min-width: 1088px) 1040px, calc(100vw - 24px)">
+                    <source id="showcaseWebp" type="image/webp" srcset="images/dashboard-768.webp 768w, images/dashboard-1280.webp 1280w, images/dashboard-2160.webp 2160w" sizes="(min-width: 1088px) 1040px, calc(100vw - 24px)">
+                    <img id="showcaseImg" src="images/dashboard.jpg" alt="Dashboard" width="2160" height="1215" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <p class="showcase-caption" id="showcaseCaption" aria-live="polite">Ringkasan penjualan, piutang, stok, dan laba dalam satu layar.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimoni / Social proof -->
+<!-- TODO(Jul): ganti semua placeholder [..] di bawah dengan testimoni & logo pelanggan asli (dengan izin mereka) sebelum dipublikasikan. -->
+<section class="section section-alt" id="testimoni">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Kata Pelanggan</div>
+            <h2>Dipakai bisnis Indonesia setiap hari</h2>
+            <p>Cerita dari pemilik usaha yang sudah merapikan penjualan, stok, dan keuangan mereka dengan cocco.id.</p>
+        </div>
+        <div class="logo-strip reveal" aria-label="Pelanggan cocco.id">
+            <!-- Ganti tiap <span> dengan <img src="images/logo-pelanggan-x.png" alt="Nama Pelanggan" height="32"> -->
+            <span class="logo-ph">[Logo 1]</span>
+            <span class="logo-ph">[Logo 2]</span>
+            <span class="logo-ph">[Logo 3]</span>
+            <span class="logo-ph">[Logo 4]</span>
+            <span class="logo-ph">[Logo 5]</span>
         </div>
         <div class="row g-4">
-            <div class="col-md-4 reveal">
-                <div class="pillar">
-                    <div class="pillar-num">01</div>
-                    <div class="pillar-ic"><i class="bi bi-sliders"></i></div>
-                    <h3><span>Co</span>ntrol</h3>
-                    <p>Kendali penuh atas penjualan, pembelian, dan stok barang. Setiap transaksi tercatat, setiap rupiah terlacak.</p>
-                </div>
+            <div class="col-md-6 col-lg-4 reveal">
+                <figure class="testi">
+                    <blockquote>"[Kutipan pelanggan: masalah sebelum pakai cocco.id dan hasil setelahnya, idealnya dengan angka, mis. stok opname dari 2 hari jadi 2 jam.]"</blockquote>
+                    <figcaption><span class="testi-av">AB</span><span><strong>[Nama Pelanggan]</strong><small>[Jabatan], [Nama Usaha] · [Kota]</small></span></figcaption>
+                </figure>
             </div>
-            <div class="col-md-4 reveal reveal-d1">
-                <div class="pillar">
-                    <div class="pillar-num">02</div>
-                    <div class="pillar-ic"><i class="bi bi-eye"></i></div>
-                    <h3><span>C</span>larity</h3>
-                    <p>Laporan laba rugi dan kinerja yang transparan. Lihat kondisi bisnis Anda dengan jelas kapan saja.</p>
-                </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-d1">
+                <figure class="testi">
+                    <blockquote>"[Kutipan pelanggan kedua, mis. tentang laporan laba rugi atau utang piutang.]"</blockquote>
+                    <figcaption><span class="testi-av">CD</span><span><strong>[Nama Pelanggan]</strong><small>[Jabatan], [Nama Usaha] · [Kota]</small></span></figcaption>
+                </figure>
             </div>
-            <div class="col-md-4 reveal reveal-d2">
-                <div class="pillar">
-                    <div class="pillar-num">03</div>
-                    <div class="pillar-ic"><i class="bi bi-graph-up-arrow"></i></div>
-                    <h3><span>Co</span>nfidence</h3>
-                    <p>Keputusan bisnis berdasarkan data akurat. Tingkatkan kepercayaan diri dalam setiap langkah bisnis Anda.</p>
-                </div>
+            <div class="col-md-12 col-lg-4 reveal reveal-d2">
+                <figure class="testi">
+                    <blockquote>"[Kutipan pelanggan ketiga, mis. tentang kasir Touch POS atau salesman tracking.]"</blockquote>
+                    <figcaption><span class="testi-av">EF</span><span><strong>[Nama Pelanggan]</strong><small>[Jabatan], [Nama Usaha] · [Kota]</small></span></figcaption>
+                </figure>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Fitur -->
-<section class="section section-alt" id="fitur">
+<section class="section" id="fitur">
     <div class="container">
         <div class="section-head reveal">
             <div class="eyebrow">Fitur</div>
@@ -943,43 +986,6 @@
     </div>
 </section>
 
-<!-- Tampilan Aplikasi -->
-<section class="section" id="tampilan">
-    <div class="container">
-        <div class="section-head reveal">
-            <div class="eyebrow">Tampilan Aplikasi</div>
-            <h2>Simpel, modern, mudah digunakan</h2>
-            <p>Intip langsung tampilan cocco.id. Klik gambar untuk memperbesar.</p>
-        </div>
-        <div class="text-center reveal">
-            <div class="showcase-tabs" role="tablist" aria-label="Tampilan aplikasi">
-                <button class="showcase-tab active" type="button" role="tab" aria-selected="true" tabindex="0" id="tab-dashboard" aria-controls="showcasePanel" data-img="dashboard" data-label="Dashboard" data-url="app.cocco.id/dashboard" data-caption="Ringkasan penjualan, piutang, stok, dan laba dalam satu layar."><i aria-hidden="true" class="bi bi-grid-1x2"></i>Dashboard</button>
-                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-penjualan" aria-controls="showcasePanel" data-img="penjualan" data-label="Penjualan" data-url="app.cocco.id/penjualan" data-caption="Kelola transaksi penjualan, invoice, dan surat jalan."><i aria-hidden="true" class="bi bi-receipt"></i>Penjualan</button>
-                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-kasir" aria-controls="showcasePanel" data-img="kasir-pos" data-label="Kasir (Touch POS)" data-url="app.cocco.id/penjualan/tpos" data-caption="Kasir layar sentuh: pilih produk per kategori, atur jumlah, dan bayar dalam beberapa ketukan."><i aria-hidden="true" class="bi bi-tablet"></i>Kasir</button>
-                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-stok" aria-controls="showcasePanel" data-img="inventory-dashboard" data-label="Inventory Dashboard" data-url="app.cocco.id/inventory-dashboard" data-caption="Nilai stok per kategori, status stok, dan produk yang perlu segera di-restock."><i aria-hidden="true" class="bi bi-boxes"></i>Stok</button>
-                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-keuangan" aria-controls="showcasePanel" data-img="laporan-laba-rugi" data-label="Laporan Laba Rugi" data-url="app.cocco.id/laporan-keuangan/laba-rugi" data-caption="Laporan laba rugi, neraca, dan arus kas tersusun otomatis dari setiap transaksi."><i aria-hidden="true" class="bi bi-journal-text"></i>Keuangan</button>
-                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-salesman" aria-controls="showcasePanel" data-img="salesman-tracking" data-label="Salesman Tracking" data-url="app.cocco.id/salesman-tracking" data-caption="Pantau lokasi dan kunjungan tim lapangan secara real-time."><i aria-hidden="true" class="bi bi-geo-alt"></i>Salesman Tracking</button>
-                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-ai" aria-controls="showcasePanel" data-img="cocco-ai-chat-assistant" data-label="AI Chat Assistant" data-url="app.cocco.id/ai-assistant" data-caption="Tanya apa saja tentang bisnis Anda dengan bahasa sehari-hari."><i aria-hidden="true" class="bi bi-stars"></i>AI Assistant</button>
-            </div>
-        </div>
-        <div class="showcase-stage reveal" id="showcasePanel" role="tabpanel" aria-labelledby="tab-dashboard">
-            <div class="browser" id="showcaseBrowser" role="button" tabindex="0" aria-label="Perbesar gambar Dashboard">
-                <div class="browser-bar">
-                    <div class="browser-dots"><i></i><i></i><i></i></div>
-                    <div class="browser-url"><i class="bi bi-lock-fill"></i> <span id="showcaseUrl">app.cocco.id/dashboard</span></div>
-                    <div class="browser-spacer"></div>
-                </div>
-                <picture>
-                    <source id="showcaseAvif" type="image/avif" srcset="images/dashboard-768.avif 768w, images/dashboard-1280.avif 1280w, images/dashboard-2160.avif 2160w" sizes="(min-width: 1088px) 1040px, calc(100vw - 24px)">
-                    <source id="showcaseWebp" type="image/webp" srcset="images/dashboard-768.webp 768w, images/dashboard-1280.webp 1280w, images/dashboard-2160.webp 2160w" sizes="(min-width: 1088px) 1040px, calc(100vw - 24px)">
-                    <img id="showcaseImg" src="images/dashboard.jpg" alt="Dashboard" width="2160" height="1215" loading="lazy" decoding="async">
-                </picture>
-            </div>
-            <p class="showcase-caption" id="showcaseCaption" aria-live="polite">Ringkasan penjualan, piutang, stok, dan laba dalam satu layar.</p>
-        </div>
-    </div>
-</section>
-
 <!-- Solusi -->
 <section class="section section-alt" id="solusi">
     <div class="container">
@@ -1049,27 +1055,31 @@
                 </div>
             </div>
         </div>
-        <div class="row justify-content-center mt-4">
+        <div class="row justify-content-center mt-5">
             <div class="col-lg-10 col-xl-8 reveal reveal-d2">
-                <div class="addon">
-                    <div class="addon-main">
-                        <span class="addon-pill">Add-on khusus paket Sultan</span>
-                        <h3 class="addon-title"><i class="bi bi-headset"></i>Priority Support</h3>
-                        <p class="addon-desc">Pendampingan penuh dari tim kami agar bisnis Anda jalan tanpa hambatan.</p>
-                        <ul class="addon-list">
-                            <li>Respons prioritas maks. 1 jam</li>
-                            <li>Pendampingan implementasi 30 hari &amp; migrasi data</li>
-                            <li>Onsite support 6x kunjungan/tahun</li>
-                            <li>Training tim 1 sesi</li>
-                        </ul>
-                    </div>
-                    <div class="addon-side">
-                        <div class="addon-price">Rp 3.000.000 <small>/tahun</small></div>
-                        <p class="addon-sub">di luar langganan Sultan</p>
-                        <a href="https://wa.me/6287882838508?text=Halo%20cocco.id%2C%20saya%20tertarik%20dengan%20add-on%20Priority%20Support%20(Rp%203.000.000%2Ftahun)%20untuk%20paket%20Sultan.%20Boleh%20minta%20info%20lebih%20lanjut%3F" class="btn-c btn-c-brand btn-c-block btn-c-sm" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> Tanya Priority Support</a>
-                        <button type="button" class="addon-link" data-bs-toggle="modal" data-bs-target="#modalPrioritySupport">Lihat detail</button>
-                    </div>
+                <h3 class="cmp-title">Bandingkan paket</h3>
+                <div class="table-responsive cmp-wrap">
+                    <table class="cmp">
+                        <thead><tr><th scope="col"><span class="visually-hidden">Fitur</span></th><th scope="col">Gratisan</th><th scope="col">Sultan</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Penjualan, pembelian, stok, utang &amp; piutang</th><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">Jumlah user</th><td>1</td><td>Unlimited</td></tr>
+                            <tr><th scope="row">Jumlah produk</th><td>1.000</td><td>Unlimited</td></tr>
+                            <tr><th scope="row">Transaksi per bulan</th><td>1.000</td><td>Unlimited</td></tr>
+                            <tr><th scope="row">Akuntansi &amp; laporan keuangan</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">Dashboard bisnis</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">AI Chat Assistant</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">Salesman tracking</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">Support</th><td>WhatsApp</td><td>WhatsApp + remote</td></tr>
+                            <tr><th scope="row">Setup &amp; training online</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td>Gratis</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p class="addon-note">
+                    <i class="bi bi-headset"></i>
+                    Butuh pendampingan lebih? Paket Sultan bisa ditambah <strong>Priority Support</strong> (Rp 3.000.000/tahun): respons maks. 1 jam, onsite support, dan pendampingan implementasi.
+                    <button type="button" class="addon-link" data-bs-toggle="modal" data-bs-target="#modalPrioritySupport">Lihat detail</button>
+                </p>
             </div>
         </div>
     </div>
@@ -1102,6 +1112,43 @@
             <div class="accordion-item">
                 <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Bagaimana cara mulai trial?</button></h3>
                 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Isi formulir di bawah, lalu Anda akan diarahkan ke WhatsApp untuk mengirim data pendaftaran ke tim kami. Tanpa kartu kredit, tanpa komitmen.</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filosofi -->
+<section class="section section-compact" id="filosofi">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Filosofi</div>
+            <h2>Mengapa <span class="text-grad">cocco</span>?</h2>
+            <p>Nama cocco terinspirasi dari tiga pilar yang kami yakini penting untuk kesuksesan bisnis Anda.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 reveal">
+                <div class="pillar">
+                    <div class="pillar-num">01</div>
+                    <div class="pillar-ic"><i class="bi bi-sliders"></i></div>
+                    <h3><span>Co</span>ntrol</h3>
+                    <p>Kendali penuh atas penjualan, pembelian, dan stok barang. Setiap transaksi tercatat, setiap rupiah terlacak.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-d1">
+                <div class="pillar">
+                    <div class="pillar-num">02</div>
+                    <div class="pillar-ic"><i class="bi bi-eye"></i></div>
+                    <h3><span>C</span>larity</h3>
+                    <p>Laporan laba rugi dan kinerja yang transparan. Lihat kondisi bisnis Anda dengan jelas kapan saja.</p>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-d2">
+                <div class="pillar">
+                    <div class="pillar-num">03</div>
+                    <div class="pillar-ic"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h3><span>Co</span>nfidence</h3>
+                    <p>Keputusan bisnis berdasarkan data akurat. Tingkatkan kepercayaan diri dalam setiap langkah bisnis Anda.</p>
+                </div>
             </div>
         </div>
     </div>
