@@ -356,6 +356,9 @@
         .plan-price .amt { white-space: nowrap; font-size: 2.75rem; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1; }
         .plan-price .per { color: var(--muted); font-size: .95rem; }
         .plan-note { color: var(--muted); font-size: .88rem; margin: 10px 0 28px; min-height: 1.3em; }
+        .plan-year { font-size: .93rem; color: var(--ink-2); margin: 12px 0 0; line-height: 1.5; }
+        .plan-year strong { color: var(--ink); white-space: nowrap; }
+        .plan-save { display: inline-block; margin-top: 6px; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #EDE9FE; color: var(--violet); }
         .plan ul { list-style: none; padding: 0; margin: 0 0 32px; flex: 1; }
         .plan li { position: relative; padding-left: 30px; margin-bottom: 12px; font-size: .95rem; color: var(--ink-2); }
         .plan li::before {
@@ -385,73 +388,18 @@
         .cmp thead th { font-weight: 700; color: var(--ink); background: var(--surface-2); text-align: center; }
         .cmp tbody th { font-weight: 500; color: var(--ink-2); text-align: left; }
         .cmp td { text-align: center; color: var(--ink); white-space: nowrap; width: 26%; }
-        .cmp td:last-child { background: rgba(0,113,206,.04); font-weight: 600; }
+        .cmp td:last-child { white-space: normal; background: rgba(0,113,206,.04); font-weight: 600; }
         .cmp-yes { color: var(--blue); font-size: 1.1rem; }
         .cmp-no { color: #CBD5E1; }
         @media (max-width: 575.98px) { .cmp th, .cmp td { padding: 10px 12px; } .cmp td { white-space: normal; } }
-
-        /* Priority Support: low-key note under pricing */
-        .addon-note { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: .9rem; line-height: 1.6; }
-        .addon-note .bi { color: var(--blue); margin-right: 4px; }
-        .addon-note strong { color: var(--ink-2); }
-        .addon-link { display: inline; font-size: .9rem; font-weight: 600; background: none; border: 0; padding: 0; color: var(--blue); }
-        @media (max-width: 359.98px) { .ps-foot .btn-c { white-space: normal; } }
-        .addon-link:hover { text-decoration: underline; }
 
         /* Compact section (Filosofi, moved near the bottom) */
         .section-compact { padding-bottom: 32px; }
         .section-compact .pillar { padding: 28px; }
 
-        /* Priority Support modal */
-        .ps-modal .modal-content { border: 0; border-radius: 24px; overflow: hidden; }
-        .ps-head {
-            position: relative; overflow: hidden; padding: 28px 28px 24px;
-            background: linear-gradient(135deg, #F3F7FF 0%, #F5F1FF 100%); border-bottom: 1px solid #E3E3FA;
-        }
-        .ps-head::after {
-            content: ''; position: absolute; width: 260px; height: 260px; right: -90px; top: -130px;
-            background: linear-gradient(135deg, #7DD3FC, #A78BFA); filter: blur(60px); opacity: .4; border-radius: 50%; pointer-events: none;
-        }
-        .ps-head, .ps-foot { flex-shrink: 0; }
-        .ps-head > * { position: relative; z-index: 1; }
-        .ps-head .btn-close { position: absolute; top: 20px; right: 20px; z-index: 2; }
-        .ps-head-row { display: flex; gap: 16px; align-items: flex-start; padding-right: 32px; }
-        .ps-head-ic { flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.4rem; color: #fff; background: linear-gradient(135deg, var(--blue), var(--violet)); box-shadow: 0 10px 24px -10px rgba(124,58,237,.6); }
-        .ps-eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); margin-bottom: 4px; }
-        .ps-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin: 0 0 4px; }
-        .ps-lead { color: var(--ink-2); font-size: .93rem; margin: 0 0 12px; }
-        .ps-price { display: inline-block; padding: 6px 14px; border-radius: 14px; background: #fff; border: 1px solid #E3E3FA; font-size: .85rem; color: var(--muted); }
-        .ps-price strong { font-size: 1rem; color: var(--ink); white-space: nowrap; margin-right: 2px; }
-        .ps-body { padding: 24px 28px; background: var(--surface-2); }
-        .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .ps-tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-        .ps-tile-wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .ps-tile-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .ps-tile-wide .ps-tile-head { margin-bottom: 0; }
-        .ps-tile-ic { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--tint); color: var(--blue); font-size: 1rem; }
-        .ps-tile-title { font-weight: 700; font-size: .98rem; color: var(--ink); line-height: 1.25; }
-        .ps-tile-title small { display: block; font-weight: 500; font-size: .8rem; color: var(--muted); }
-        .ps-chip { margin-left: auto; flex-shrink: 0; font-size: .7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #EDE9FE; color: var(--violet); }
-        .ps-tile ul { list-style: none; padding: 0; margin: 0; }
-        .ps-tile li { position: relative; padding-left: 22px; font-size: .88rem; color: var(--ink-2); margin-bottom: 6px; }
-        .ps-tile li:last-child { margin-bottom: 0; }
-        .ps-tile li::before { content: '\F633'; font-family: 'bootstrap-icons'; position: absolute; left: 0; top: 0; color: var(--green); }
-        .ps-tile-wide ul { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-        .ps-tile-wide li { margin-bottom: 0; }
-        .ps-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 28px; background: #fff; border-top: 1px solid var(--line); }
-        .ps-foot-price { font-size: .85rem; color: var(--muted); line-height: 1.3; }
-        .ps-foot-price strong { display: block; font-size: 1.15rem; color: var(--ink); white-space: nowrap; }
-        .ps-foot .btn-c { white-space: nowrap; }
-        .btn-c-wa { color: #fff; background: #16A34A; box-shadow: 0 10px 24px -10px rgba(22,163,74,.7); }
-        .btn-c-wa:hover { color: #fff; background: #15803D; transform: translateY(-1px); }
-        @media (max-width: 575.98px) {
-            .ps-head { padding: 24px 20px 20px; }
-            .ps-head-row { flex-direction: column; gap: 12px; }
-            .ps-body { padding: 20px; }
-            .ps-grid { grid-template-columns: 1fr; }
-            .ps-foot { padding: 14px 20px; }
-            .ps-foot .btn-c { padding: 12px 18px; font-size: .9rem; }
-        }
+        /* ─── Sultan (aplikasi + pendampingan) ─── */
+        .section-sultan { background: linear-gradient(135deg, #F3F7FF 0%, #F5F1FF 100%); }
+        .sultan-cta { text-align: center; margin-top: 40px; }
 
         /* ─── FAQ ─── */
         .faq { max-width: 780px; margin: 0 auto; }
@@ -641,14 +589,21 @@
             },
             {
                 "@type": "Offer",
-                "name": "Sultan",
-                "price": "199000",
+                "name": "Sultan (bulanan)",
+                "price": "300000",
                 "priceCurrency": "IDR",
-                "priceValidUntil": "2027-12-31"
+                "priceValidUntil": "2027-12-31",
+                "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "300000",
+                    "priceCurrency": "IDR",
+                    "unitCode": "MON",
+                    "unitText": "per toko"
+                }
             },
             {
                 "@type": "Offer",
-                "name": "Priority Support (Add-on Sultan)",
+                "name": "Sultan (tahunan)",
                 "price": "3000000",
                 "priceCurrency": "IDR",
                 "priceValidUntil": "2027-12-31",
@@ -656,7 +611,8 @@
                     "@type": "UnitPriceSpecification",
                     "price": "3000000",
                     "priceCurrency": "IDR",
-                    "unitCode": "ANN"
+                    "unitCode": "ANN",
+                    "unitText": "per toko"
                 }
             }
         ]
@@ -702,7 +658,7 @@
             <i class="bi bi-chevron-right small"></i>
         </a>
         <h1 class="reveal reveal-d1">Penjualan, pembelian, stok &amp; keuangan. <span class="text-grad">Satu aplikasi.</span></h1>
-        <p class="hero-lead reveal reveal-d2">Dari transaksi penjualan, pembelian supplier, utang piutang, hingga laporan laba rugi. Semua terkontrol dengan rapi dan real-time.</p>
+        <p class="hero-lead reveal reveal-d2">Dari transaksi penjualan, pembelian supplier, utang piutang, hingga laporan laba rugi. Semua terkontrol dengan rapi dan real-time. Bukan cuma aplikasi kasir: di paket Sultan, tim kami ikut mendampingi toko Anda.</p>
         <div class="d-flex flex-wrap gap-3 justify-content-center reveal reveal-d3">
             <a href="#demo" class="btn-c btn-c-primary">Mulai Gratis <i class="bi bi-arrow-right"></i></a>
             <a href="#tampilan" class="btn-c btn-c-ghost"><i class="bi bi-play-circle"></i> Lihat Tampilan</a>
@@ -750,16 +706,13 @@
 <section class="stats" id="stats">
     <div class="container">
         <div class="row g-4 justify-content-center">
-            <div class="col-6 col-md-3 stat-col reveal">
-                <div class="stat"><div class="stat-num"><span class="counter" data-target="100">100</span><span class="suf">+</span></div><div class="stat-label">Bisnis aktif</div></div>
-            </div>
-            <div class="col-6 col-md-3 stat-col reveal reveal-d1">
+            <div class="col-4 col-md-3 stat-col reveal">
                 <div class="stat"><div class="stat-num"><span class="counter" data-target="1">1</span><span class="suf">Jt+</span></div><div class="stat-label">Transaksi diproses</div></div>
             </div>
-            <div class="col-6 col-md-3 stat-col reveal reveal-d2">
+            <div class="col-4 col-md-3 stat-col reveal reveal-d1">
                 <div class="stat"><div class="stat-num">99.9<span class="suf">%</span></div><div class="stat-label">Uptime</div></div>
             </div>
-            <div class="col-6 col-md-3 stat-col reveal reveal-d3">
+            <div class="col-4 col-md-3 stat-col reveal reveal-d2">
                 <div class="stat"><div class="stat-num">24<span class="suf">/7</span></div><div class="stat-label">Akses cloud</div></div>
             </div>
         </div>
@@ -959,6 +912,34 @@
     </div>
 </section>
 
+<!-- Sultan -->
+<section class="section section-sultan" id="sultan">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Bukan cuma aplikasi kasir</div>
+            <h2>cocco Sultan: aplikasi plus pendampingan untuk toko Anda</h2>
+            <p>Anda dapat aplikasinya, sekaligus tim yang membantu dari awal pindah data sampai toko berjalan setiap hari.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3 reveal">
+                <div class="industry"><i class="bi bi-box-arrow-in-down"></i><h3>Terima beres</h3><p>Data lama kami bantu pindahkan dan tim Anda kami latih secara online.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal reveal-d1">
+                <div class="industry"><i class="bi bi-clipboard-data"></i><h3>Rapor bulanan</h3><p>Kenali stok yang tidak bergerak, barang paling laris, dan piutang yang perlu ditagih.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal reveal-d2">
+                <div class="industry"><i class="bi bi-grid"></i><h3>Semua fitur</h3><p>Akuntansi, dashboard, AI chat, dan pelacakan salesman.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal reveal-d3">
+                <div class="industry"><i class="bi bi-headset"></i><h3>Support</h3><p>WhatsApp dan remote, dijawab di hari yang sama.</p></div>
+            </div>
+        </div>
+        <div class="sultan-cta reveal">
+            <a href="#harga" class="btn-c btn-c-primary">Lihat Harga Sultan <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
 <!-- Harga -->
 <section class="section" id="harga">
     <div class="container">
@@ -972,7 +953,7 @@
                 <div class="plan">
                     <div class="plan-name">Gratisan</div>
                     <p class="plan-desc">Cocok untuk warung dan usaha kecil</p>
-                    <div class="plan-price"><span class="amt">Rp 0</span><span class="per">/bulan</span></div>
+                    <div class="plan-price"><span class="amt">Rp0</span><span class="per">/bulan</span></div>
                     <p class="plan-note">Gratis selamanya</p>
                     <ul>
                         <li>Fitur lengkap: penjualan, pembelian, stok barang, utang, piutang</li>
@@ -988,16 +969,18 @@
             <div class="col-md-6 col-lg-5 col-xl-4 reveal reveal-d1">
                 <div class="plan plan-featured">
                     <div class="plan-name">Sultan <span class="plan-badge">Paling Populer</span></div>
-                    <p class="plan-desc">Untuk bisnis yang butuh fitur lengkap tanpa batas</p>
-                    <div class="plan-price"><span class="amt">Rp 199.000</span><span class="per">/bulan</span></div>
+                    <p class="plan-desc">Aplikasi lengkap tanpa batas, plus pendampingan tim kami</p>
+                    <div class="plan-price"><span class="amt">Rp300.000</span><span class="per">per toko per bulan</span></div>
+                    <p class="plan-year">atau harga spesial <strong>Rp3.000.000</strong> per toko per tahun<br><span class="plan-save">Hemat Rp600.000</span></p>
                     <p class="plan-note">Gratis trial 1 bulan</p>
                     <ul>
                         <li>Fitur lengkap: penjualan, pembelian, stok barang, utang, piutang</li>
                         <li>Fitur ekstra: Akuntansi, laporan keuangan, dashboard, AI chat, salesman tracking</li>
                         <li><strong>Unlimited</strong> user, produk &amp; transaksi</li>
                         <li>Akses cloud 24/7 dari Laptop/Tablet/HP</li>
-                        <li>Support khusus via WhatsApp <strong>dan remote</strong></li>
-                        <li>Gratis setup dan training online</li>
+                        <li><strong>Terima beres:</strong> bantuan pindah data lama dan training online</li>
+                        <li><strong>Rapor bulanan:</strong> stok tidak bergerak, barang terlaris, dan piutang yang perlu ditagih</li>
+                        <li>Support via WhatsApp <strong>dan remote</strong>, dijawab di hari yang sama</li>
                     </ul>
                     <a href="#demo" class="btn-c btn-c-primary btn-c-block">Mulai Trial Gratis <i class="bi bi-arrow-right"></i></a>
                 </div>
@@ -1018,16 +1001,12 @@
                             <tr><th scope="row">Dashboard bisnis</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
                             <tr><th scope="row">AI Chat Assistant</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
                             <tr><th scope="row">Salesman tracking</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
-                            <tr><th scope="row">Support</th><td>WhatsApp</td><td>WhatsApp + remote</td></tr>
-                            <tr><th scope="row">Setup &amp; training online</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td>Gratis</td></tr>
+                            <tr><th scope="row">Support</th><td>WhatsApp</td><td>WhatsApp + remote, dijawab di hari yang sama</td></tr>
+                            <tr><th scope="row">Bantuan pindah data &amp; training online</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">Rapor bulanan</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="addon-note">
-                    <i class="bi bi-headset"></i>
-                    Butuh pendampingan lebih? Paket Sultan bisa ditambah <strong>Priority Support</strong> (Rp 3.000.000/tahun): respons maks. 1 jam, onsite support, dan pendampingan implementasi.
-                    <button type="button" class="addon-link" data-bs-toggle="modal" data-bs-target="#modalPrioritySupport">Lihat detail</button>
-                </p>
             </div>
         </div>
     </div>
@@ -1046,20 +1025,16 @@
                 <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Ya, gratis selamanya. Paket Gratisan sudah mencakup penjualan, pembelian, stok barang, utang dan piutang untuk 1 user, hingga 1.000 produk dan 1.000 transaksi per bulan.</div></div>
             </div>
             <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Apa itu add-on Priority Support?</button></h3>
-                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Priority Support adalah add-on opsional khusus paket Sultan seharga Rp 3.000.000 per tahun (di luar biaya langganan). Mencakup konsultasi unlimited via WhatsApp (respons maksimal 1 jam di jam kerja), pendampingan implementasi 30 hari pertama termasuk migrasi data, onsite support 6x kunjungan per tahun, 1 sesi training tim, dan akses grup khusus pengguna prioritas.</div></div>
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Bisa diakses dari perangkat apa saja?</button></h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">cocco.id berbasis cloud dan bisa diakses 24/7 dari laptop, tablet, maupun HP melalui browser. Tidak perlu install aplikasi.</div></div>
             </div>
             <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Bisa diakses dari perangkat apa saja?</button></h3>
-                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">cocco.id berbasis cloud dan bisa diakses 24/7 dari laptop, tablet, maupun HP melalui browser. Tidak perlu install aplikasi.</div></div>
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Apakah data bisnis saya aman?</button></h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Data Anda dienkripsi dengan SSL dan disimpan di cloud dengan uptime 99.9%. Baca detailnya di <a href="kebijakan-privasi.html">Kebijakan Privasi</a> kami.</div></div>
             </div>
             <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Apakah data bisnis saya aman?</button></h3>
-                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Data Anda dienkripsi dengan SSL dan disimpan di cloud dengan uptime 99.9%. Baca detailnya di <a href="kebijakan-privasi.html">Kebijakan Privasi</a> kami.</div></div>
-            </div>
-            <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Bagaimana cara mulai trial?</button></h3>
-                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Isi formulir di bawah, lalu Anda akan diarahkan ke WhatsApp untuk mengirim data pendaftaran ke tim kami. Tanpa kartu kredit, tanpa komitmen.</div></div>
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Bagaimana cara mulai trial?</button></h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Isi formulir di bawah, lalu Anda akan diarahkan ke WhatsApp untuk mengirim data pendaftaran ke tim kami. Tanpa kartu kredit, tanpa komitmen.</div></div>
             </div>
         </div>
     </div>
@@ -1222,86 +1197,6 @@
                     <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="img-fluid">
                 </picture>
                 <p id="lightboxLabel" class="text-white fw-semibold mt-3 mb-0"></p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Modal Priority Support -->
-<div class="modal fade ps-modal" id="modalPrioritySupport" tabindex="-1" aria-labelledby="modalPrioritySupportLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="ps-head">
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                <div class="ps-head-row">
-                    <div class="ps-head-ic"><i class="bi bi-headset"></i></div>
-                    <div>
-                        <div class="ps-eyebrow">Add-on khusus paket Sultan</div>
-                        <h5 class="ps-title" id="modalPrioritySupportLabel">Priority Support</h5>
-                        <p class="ps-lead">Pendampingan penuh dari tim kami agar bisnis Anda jalan lancar.</p>
-                        <span class="ps-price"><strong>Rp 3.000.000</strong>/tahun · di luar langganan Sultan</span>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body ps-body">
-                <div class="ps-grid">
-                    <div class="ps-tile">
-                        <div class="ps-tile-head">
-                            <span class="ps-tile-ic"><i class="bi bi-chat-dots-fill"></i></span>
-                            <div class="ps-tile-title">Konsultasi<small>Unlimited via WhatsApp</small></div>
-                        </div>
-                        <ul>
-                            <li>Respons maks. 1 jam di jam kerja</li>
-                            <li>Senin–Sabtu, 08.00–18.00 WIB</li>
-                        </ul>
-                    </div>
-                    <div class="ps-tile">
-                        <div class="ps-tile-head">
-                            <span class="ps-tile-ic"><i class="bi bi-person-check-fill"></i></span>
-                            <div class="ps-tile-title">Implementasi<small>30 hari pertama</small></div>
-                        </div>
-                        <ul>
-                            <li>Bantuan setup &amp; konfigurasi</li>
-                            <li>Migrasi data dari sistem lama</li>
-                        </ul>
-                    </div>
-                    <div class="ps-tile">
-                        <div class="ps-tile-head">
-                            <span class="ps-tile-ic"><i class="bi bi-geo-alt-fill"></i></span>
-                            <div class="ps-tile-title">Onsite Support<small>Kunjungan ke lokasi</small></div>
-                            <span class="ps-chip">6x/tahun</span>
-                        </div>
-                        <ul>
-                            <li>Tim datang langsung ke lokasi usaha</li>
-                            <li>Darurat: tim datang maks. H+1</li>
-                        </ul>
-                    </div>
-                    <div class="ps-tile">
-                        <div class="ps-tile-head">
-                            <span class="ps-tile-ic"><i class="bi bi-mortarboard-fill"></i></span>
-                            <div class="ps-tile-title">Training Tim<small>1–2 jam per sesi</small></div>
-                            <span class="ps-chip">1 sesi</span>
-                        </div>
-                        <ul>
-                            <li>Offline atau online via Zoom</li>
-                            <li>Tidak mengurangi kuota onsite</li>
-                        </ul>
-                    </div>
-                    <div class="ps-tile ps-tile-wide">
-                        <div class="ps-tile-head">
-                            <span class="ps-tile-ic"><i class="bi bi-shield-fill-check"></i></span>
-                            <div class="ps-tile-title">Akses Prioritas</div>
-                        </div>
-                        <ul>
-                            <li>Grup khusus pengguna prioritas</li>
-                            <li>Laporan konsultasi bulanan</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="ps-foot">
-                <div class="ps-foot-price"><strong>Rp 3.000.000</strong>per tahun</div>
-                <a href="https://wa.me/6287882838508?text=Halo%20cocco.id%2C%20saya%20tertarik%20dengan%20add-on%20Priority%20Support%20(Rp%203.000.000%2Ftahun)%20untuk%20paket%20Sultan.%20Boleh%20minta%20info%20lebih%20lanjut%3F" class="btn-c btn-c-wa" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> Tanya via WhatsApp</a>
             </div>
         </div>
     </div>
