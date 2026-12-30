@@ -295,6 +295,9 @@
             content: '\F633'; font-family: 'bootstrap-icons'; position: absolute; left: 0; top: 1px;
             color: var(--blue); font-size: .95rem;
         }
+        @media (min-width: 576px) {
+            .feature-wide ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+        }
         .feature.is-green li::before { color: var(--green); }
         .feature.is-violet li::before { color: var(--violet); }
         .feature-ai {
@@ -578,7 +581,7 @@
         "operatingSystem": "Web",
         "description": "Software inventory toko untuk kelola penjualan, pembelian, utang piutang, stok barang, dan laporan laba rugi bisnis Indonesia",
         "url": "https://cocco.id",
-        "featureList": "Penjualan, Pembelian, Manajemen Stok, Utang Piutang, Laporan Keuangan, Multi Gudang, Laporan Laba Rugi, AI Chat Assistant, Salesman Tracking, Manufaktur, Bill of Material, Work Order, HPP Produksi",
+        "featureList": "Penjualan, Pembelian, Manajemen Stok, Utang Piutang, Laporan Keuangan, Multi Gudang, Laporan Laba Rugi, AI Chat Assistant, Salesman Tracking, Manufaktur, Bill of Material, Work Order, HPP Produksi, Shift Kasir, Promosi, Poin Member, Multi Cabang, Access Control, Audit Log, Import Export Excel, Laporan PPN",
         "offers": [
             {
                 "@type": "Offer",
@@ -784,8 +787,8 @@
 
         <div class="row g-4">
             <!-- Transaksi -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="feature">
+            <div class="col-md-12 col-lg-8 reveal">
+                <div class="feature feature-wide">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-receipt"></i></div><span class="feature-tag">Transaksi</span></div>
                     <h3>Penjualan</h3>
                     <ul>
@@ -795,6 +798,12 @@
                         <li>Multi level harga</li>
                         <li>Retur penjualan</li>
                         <li>Pesanan penjualan</li>
+                        <li>Kwitansi penagihan</li>
+                        <li>Shift kasir: buka &amp; tutup kasir, cek selisih uang</li>
+                        <li>Struk via WhatsApp</li>
+                        <li>Promosi Beli X Gratis X</li>
+                        <li>Paket produk</li>
+                        <li>Poin member &amp; Pelanggan 360</li>
                     </ul>
                 </div>
             </div>
@@ -807,10 +816,11 @@
                         <li>Pesanan pembelian (PO)</li>
                         <li>Retur pembelian</li>
                         <li>Manajemen pemasok</li>
+                        <li>Reorder otomatis sesuai stok maksimum</li>
                     </ul>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 reveal reveal-d2">
+            <div class="col-md-6 col-lg-4 reveal">
                 <div class="feature">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-wallet2"></i></div><span class="feature-tag">Transaksi</span></div>
                     <h3>Utang Piutang</h3>
@@ -824,7 +834,7 @@
             </div>
 
             <!-- Inventory & Produksi -->
-            <div class="col-md-6 col-lg-4 reveal">
+            <div class="col-md-6 col-lg-4 reveal reveal-d1">
                 <div class="feature is-green">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-boxes"></i></div><span class="feature-tag">Inventory &amp; Gudang</span></div>
                     <h3>Stok Barang</h3>
@@ -836,7 +846,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 reveal reveal-d1">
+            <div class="col-md-6 col-lg-4 reveal reveal-d2">
                 <div class="feature is-green">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-speedometer2"></i></div><span class="feature-tag">Inventory &amp; Gudang</span></div>
                     <h3>Inventory Real-Time &amp; Analisis</h3>
@@ -848,7 +858,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 reveal reveal-d2">
+            <div class="col-md-6 col-lg-4 reveal">
                 <div class="feature is-green">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-gear-wide-connected"></i></div><span class="feature-tag">Produksi</span></div>
                     <h3>Manufaktur</h3>
@@ -862,8 +872,8 @@
                 </div>
             </div>
 
-            <!-- Laporan & AI -->
-            <div class="col-md-6 col-lg-4 reveal">
+            <!-- Laporan & Salesman -->
+            <div class="col-md-6 col-lg-4 reveal reveal-d1">
                 <div class="feature is-violet">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-journal-text"></i></div><span class="feature-tag">Laporan</span></div>
                     <h3>Laporan Keuangan</h3>
@@ -872,10 +882,12 @@
                         <li>Laporan arus kas &amp; buku besar</li>
                         <li>Jurnal umum</li>
                         <li>Chart of account</li>
+                        <li>Rekonsiliasi kas</li>
+                        <li>Laporan PPN</li>
                     </ul>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 reveal reveal-d1">
+            <div class="col-md-6 col-lg-4 reveal reveal-d2">
                 <div class="feature is-violet">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-geo-alt"></i></div><span class="feature-tag">GPS Tracking</span></div>
                     <h3>Salesman Tracking</h3>
@@ -887,8 +899,48 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-md-12 col-lg-4 reveal reveal-d2">
-                <div class="feature feature-ai">
+
+            <!-- Cabang, akses & data -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="feature">
+                    <div class="feature-top"><div class="feature-ic"><i class="bi bi-shop-window"></i></div><span class="feature-tag">Cabang</span></div>
+                    <h3>Multi Cabang</h3>
+                    <ul>
+                        <li>Kirim &amp; terima barang antar cabang</li>
+                        <li>Sync data produk ke cabang</li>
+                        <li>Laporan gabungan lintas cabang</li>
+                        <li>Role seragam di semua cabang</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-d1">
+                <div class="feature">
+                    <div class="feature-top"><div class="feature-ic"><i class="bi bi-shield-lock"></i></div><span class="feature-tag">Keamanan</span></div>
+                    <h3>Access Control</h3>
+                    <ul>
+                        <li>Hak akses per role</li>
+                        <li>Sembunyikan harga pokok &amp; harga beli</li>
+                        <li>Batasi ubah harga &amp; tanggal transaksi</li>
+                        <li>Audit log: siapa mengubah apa</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-d2">
+                <div class="feature">
+                    <div class="feature-top"><div class="feature-ic"><i class="bi bi-file-earmark-spreadsheet"></i></div><span class="feature-tag">Data</span></div>
+                    <h3>Import &amp; Export Excel</h3>
+                    <ul>
+                        <li>Import produk, pelanggan &amp; pemasok</li>
+                        <li>Import penjualan, pembelian &amp; stok opname</li>
+                        <li>Template Excel siap pakai</li>
+                        <li>Download laporan ke Excel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- AI -->
+            <div class="col-12 reveal">
+                <div class="feature feature-ai feature-wide">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-stars"></i></div><span class="feature-tag">Fitur AI</span></div>
                     <h3>AI Chat Assistant</h3>
                     <ul>
