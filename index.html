@@ -578,7 +578,7 @@
         "operatingSystem": "Web",
         "description": "Software inventory toko untuk kelola penjualan, pembelian, utang piutang, stok barang, dan laporan laba rugi bisnis Indonesia",
         "url": "https://cocco.id",
-        "featureList": "Penjualan, Pembelian, Manajemen Stok, Utang Piutang, Laporan Keuangan, Multi Gudang, Laporan Laba Rugi, AI Chat Assistant, Salesman Tracking",
+        "featureList": "Penjualan, Pembelian, Manajemen Stok, Utang Piutang, Laporan Keuangan, Multi Gudang, Laporan Laba Rugi, AI Chat Assistant, Salesman Tracking, Manufaktur, Bill of Material, Work Order, HPP Produksi",
         "offers": [
             {
                 "@type": "Offer",
@@ -654,7 +654,7 @@
     <div class="container position-relative text-center">
         <a href="#fitur" class="hero-pill reveal">
             <span class="tag">BARU</span>
-            AI Chat Assistant &amp; Salesman Tracking
+            Modul Manufaktur &amp; HPP otomatis
             <i class="bi bi-chevron-right small"></i>
         </a>
         <h1 class="reveal reveal-d1">Penjualan, pembelian, stok &amp; keuangan. <span class="text-grad">Satu aplikasi.</span></h1>
@@ -733,6 +733,7 @@
                 <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-penjualan" aria-controls="showcasePanel" data-img="penjualan" data-label="Penjualan" data-url="app.cocco.id/penjualan" data-caption="Kelola transaksi penjualan, invoice, dan surat jalan."><i aria-hidden="true" class="bi bi-receipt"></i>Penjualan</button>
                 <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-kasir" aria-controls="showcasePanel" data-img="kasir-pos" data-label="Kasir (Touch POS)" data-url="app.cocco.id/penjualan/tpos" data-caption="Kasir layar sentuh: pilih produk per kategori, atur jumlah, dan bayar dalam beberapa ketukan."><i aria-hidden="true" class="bi bi-tablet"></i>Kasir</button>
                 <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-stok" aria-controls="showcasePanel" data-img="inventory-dashboard" data-label="Inventory Dashboard" data-url="app.cocco.id/inventory-dashboard" data-caption="Nilai stok per kategori, status stok, dan produk yang perlu segera di-restock."><i aria-hidden="true" class="bi bi-boxes"></i>Stok</button>
+                <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-manufaktur" aria-controls="showcasePanel" data-img="manufaktur" data-label="Manufaktur" data-url="app.cocco.id/work-completion" data-caption="Catat hasil produksi: pemakaian bahan, biaya, dan HPP per unit dihitung otomatis."><i aria-hidden="true" class="bi bi-gear-wide-connected"></i>Manufaktur</button>
                 <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-keuangan" aria-controls="showcasePanel" data-img="laporan-laba-rugi" data-label="Laporan Laba Rugi" data-url="app.cocco.id/laporan-keuangan/laba-rugi" data-caption="Laporan laba rugi, neraca, dan arus kas tersusun otomatis dari setiap transaksi."><i aria-hidden="true" class="bi bi-journal-text"></i>Keuangan</button>
                 <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-salesman" aria-controls="showcasePanel" data-img="salesman-tracking" data-label="Salesman Tracking" data-url="app.cocco.id/salesman-tracking" data-caption="Pantau lokasi dan kunjungan tim lapangan secara real-time."><i aria-hidden="true" class="bi bi-geo-alt"></i>Salesman Tracking</button>
                 <button class="showcase-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-ai" aria-controls="showcasePanel" data-img="cocco-ai-chat-assistant" data-label="AI Chat Assistant" data-url="app.cocco.id/ai-assistant" data-caption="Tanya apa saja tentang bisnis Anda dengan bahasa sehari-hari."><i aria-hidden="true" class="bi bi-stars"></i>AI Assistant</button>
@@ -762,13 +763,15 @@
         <div class="section-head reveal">
             <div class="eyebrow">Fitur</div>
             <h2>Siklus bisnis lengkap dalam satu aplikasi</h2>
-            <p>cocco.id mengelola seluruh alur bisnis Anda, dari penjualan hingga laporan keuangan — dilengkapi dengan AI Assistant.</p>
+            <p>cocco.id mengelola seluruh alur bisnis Anda, dari penjualan, produksi, hingga laporan keuangan — dilengkapi dengan AI Assistant.</p>
         </div>
 
         <div class="flow reveal">
             <span class="flow-step"><i class="bi bi-cart-check"></i>Penjualan</span>
             <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
             <span class="flow-step"><i class="bi bi-box-seam"></i>Pembelian</span>
+            <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
+            <span class="flow-step"><i class="bi bi-gear-wide-connected"></i>Produksi</span>
             <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
             <span class="flow-step"><i class="bi bi-archive"></i>Stok</span>
             <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
@@ -820,8 +823,8 @@
                 </div>
             </div>
 
-            <!-- Inventory -->
-            <div class="col-md-6 reveal">
+            <!-- Inventory & Produksi -->
+            <div class="col-md-6 col-lg-4 reveal">
                 <div class="feature is-green">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-boxes"></i></div><span class="feature-tag">Inventory &amp; Gudang</span></div>
                     <h3>Stok Barang</h3>
@@ -833,7 +836,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-md-6 reveal reveal-d1">
+            <div class="col-md-6 col-lg-4 reveal reveal-d1">
                 <div class="feature is-green">
                     <div class="feature-top"><div class="feature-ic"><i class="bi bi-speedometer2"></i></div><span class="feature-tag">Inventory &amp; Gudang</span></div>
                     <h3>Inventory Real-Time &amp; Analisis</h3>
@@ -842,6 +845,19 @@
                         <li>Notifikasi stok minimum</li>
                         <li>Analisis laba per produk</li>
                         <li>Trend penjualan &amp; profitabilitas</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-d2">
+                <div class="feature is-green">
+                    <div class="feature-top"><div class="feature-ic"><i class="bi bi-gear-wide-connected"></i></div><span class="feature-tag">Produksi</span></div>
+                    <h3>Manufaktur</h3>
+                    <ul>
+                        <li>Resep produksi (Bill of Material)</li>
+                        <li>Work order dengan target tanggal</li>
+                        <li>Stok bahan &amp; barang jadi otomatis</li>
+                        <li>HPP per unit dari bahan &amp; biaya</li>
+                        <li>Laporan produksi &amp; pemakaian bahan</li>
                     </ul>
                 </div>
             </div>
@@ -906,7 +922,7 @@
                 <div class="industry"><i class="bi bi-building"></i><h3>Distributor</h3><p>Manajemen stok multi-gudang, pelacakan pengiriman, dan kontrol utang piutang supplier secara efisien.</p></div>
             </div>
             <div class="col-md-6 col-lg-3 reveal reveal-d3">
-                <div class="industry"><i class="bi bi-gear-wide-connected"></i><h3>Manufaktur</h3><p>Kontrol bahan baku dan barang jadi. Lacak biaya produksi dan valuasi inventori secara real-time.</p></div>
+                <div class="industry"><i class="bi bi-gear-wide-connected"></i><h3>Manufaktur</h3><p>Susun resep produksi, jalankan work order, dan ketahui HPP tiap produk. Stok bahan baku dan barang jadi ikut tercatat.</p></div>
             </div>
         </div>
     </div>
@@ -928,7 +944,7 @@
                 <div class="industry"><i class="bi bi-clipboard-data"></i><h3>Laporan lengkap</h3><p>Kenali stok yang tidak bergerak, barang paling laris, dan piutang yang perlu ditagih.</p></div>
             </div>
             <div class="col-md-6 col-lg-3 reveal reveal-d2">
-                <div class="industry"><i class="bi bi-grid"></i><h3>Semua fitur</h3><p>Akuntansi, dashboard, AI chat, dan pelacakan salesman.</p></div>
+                <div class="industry"><i class="bi bi-grid"></i><h3>Semua fitur</h3><p>Akuntansi, manufaktur, dashboard, AI chat, dan pelacakan salesman.</p></div>
             </div>
             <div class="col-md-6 col-lg-3 reveal reveal-d3">
                 <div class="industry"><i class="bi bi-headset"></i><h3>Support</h3><p>WhatsApp dan remote, dijawab di hari yang sama.</p></div>
@@ -975,7 +991,7 @@
                     <p class="plan-note">Gratis trial 1 bulan</p>
                     <ul>
                         <li>Fitur lengkap: penjualan, pembelian, stok barang, utang, piutang</li>
-                        <li>Fitur ekstra: Akuntansi, laporan keuangan, dashboard, AI chat, salesman tracking</li>
+                        <li>Fitur ekstra: Akuntansi, laporan keuangan, manufaktur, dashboard, AI chat, salesman tracking</li>
                         <li><strong>Unlimited</strong> user, produk &amp; transaksi</li>
                         <li>Akses cloud 24/7 dari Laptop/Tablet/HP</li>
                         <li><strong>Terima beres:</strong> bantuan pindah data lama dan training online</li>
@@ -998,6 +1014,7 @@
                             <tr><th scope="row">Jumlah produk</th><td>1.000</td><td>Unlimited</td></tr>
                             <tr><th scope="row">Transaksi per bulan</th><td>1.000</td><td>Unlimited</td></tr>
                             <tr><th scope="row">Akuntansi &amp; laporan keuangan</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
+                            <tr><th scope="row">Manufaktur (BOM, work order, HPP)</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
                             <tr><th scope="row">Dashboard bisnis</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
                             <tr><th scope="row">AI Chat Assistant</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
                             <tr><th scope="row">Salesman tracking</th><td><span class="cmp-no" aria-label="Tidak">–</span></td><td><i class="bi bi-check-lg cmp-yes" aria-label="Ya"></i></td></tr>
